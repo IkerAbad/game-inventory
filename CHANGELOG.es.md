@@ -2,6 +2,17 @@
 
 Cambios destacados del proyecto. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa versionado semántico.
 
+## [1.0.3] - 2026-12-24
+
+### Corregido
+
+- Las horas descargadas durante una ejecución aparecen ya en el libro de esa
+  misma ejecución. Se guardaban en `hours.json`, pero el juego salía sin horas
+  hasta la siguiente.
+- Los ficheros de bibliotecas y manifiestos de Steam se cierran tras leerlos.
+- La prueba de la ruta por defecto del libro ya no depende de un `config.json`
+  personal.
+
 ## [1.0.2] - 2026-11-25
 
 ### Cambiado

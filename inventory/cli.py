@@ -643,6 +643,8 @@ def main(argv=None):
         except Exception as e:
             print(t("cli.autocomplete_error", error="%s: %s" % (type(e).__name__, e)))
         wishlist = wl_meta.get("juegos", {})
+        # Read the hours again so the ones just downloaded reach this workbook.
+        valid_hours, _ = clean_hours(hours)
     wishlist_hours = {normalize(title): value for title, value in wishlist.items()
                       if is_valid_hours(value)}
     mc_hours = hours.get("_metacritic") if isinstance(hours.get("_metacritic"), dict) else {}

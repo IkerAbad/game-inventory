@@ -2,6 +2,16 @@
 
 All notable changes to this project. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses semantic versioning.
 
+## [1.0.3] - 2026-12-24
+
+### Fixed
+
+- Hours downloaded during a run now appear in the workbook of that same run.
+  They were saved to `hours.json`, but the game was listed without hours until
+  the next run.
+- The Steam library and manifest files are closed after reading them.
+- The default workbook path test no longer depends on a personal `config.json`.
+
 ## [1.0.2] - 2026-11-25
 
 ### Changed

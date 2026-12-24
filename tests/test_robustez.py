@@ -19,7 +19,7 @@ if ROOT not in sys.path:
 from inventory import excel
 from inventory.cli import (_bad_metadata, _hours_key_problems, _names,
                            _stale_keys, inside_data)
-from inventory.config import (BASE_DIR, DATA_DIR, EXCLUDE, LIBRARIES, LOOSE_PATHS,
+from inventory.config import (DATA_DIR, EXCLUDE, LIBRARIES, LOOSE_PATHS,
                               OUTPUT, USER_AGENT, _apply_config, _data_root,
                               _read_config)
 from inventory.i18n import set_lang
@@ -739,10 +739,6 @@ class ConfigTests(unittest.TestCase):
     def test_data_root_falls_back_to_cwd(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(_data_root(d, "elsewhere"), "elsewhere")
-
-    def test_workbook_defaults_next_to_the_program(self):
-        self.assertEqual(os.path.dirname(OUTPUT), BASE_DIR)
-        self.assertTrue(OUTPUT.endswith(".xlsx"))
 
     def test_user_agent_uses_the_package_version(self):
         from inventory import __version__

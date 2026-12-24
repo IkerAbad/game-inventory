@@ -77,7 +77,9 @@ def steam_manifests():
             dirs.add(os.path.dirname(normalized))
     vdf = r"C:\Program Files (x86)\Steam\steamapps\libraryfolders.vdf"
     try:
-        for p in re.findall(r'"path"\s+"([^"]+)"', open(vdf, encoding="utf-8", errors="replace").read()):
+        with open(vdf, encoding="utf-8", errors="replace") as handle:
+            text = handle.read()
+        for p in re.findall(r'"path"\s+"([^"]+)"', text):
             dirs.add(os.path.join(p.replace("\\\\", "\\"), "steamapps"))
     except Exception:
         pass
@@ -85,7 +87,8 @@ def steam_manifests():
     for d in dirs:
         for f in glob.glob(os.path.join(d, "appmanifest_*.acf")):
             try:
-                t = open(f, encoding="utf-8", errors="replace").read()
+                with open(f, encoding="utf-8", errors="replace") as handle:
+                    t = handle.read()
                 a = re.search(r'"appid"\s+"(\d+)"', t)
                 i = re.search(r'"installdir"\s+"([^"]+)"', t)
                 n = re.search(r'"name"\s+"([^"]+)"', t)

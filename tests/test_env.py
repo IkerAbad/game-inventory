@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """End-to-end test of the GAME_INVENTORY_DATA override, in a subprocess."""
 
+import ast
 import json
 import os
 import subprocess
@@ -33,6 +34,18 @@ class EnvironmentDataTests(unittest.TestCase):
             proc = self.run_check(d)
         self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
         self.assertIn("ABORTED", proc.stdout)
+
+    def test_workbook_defaults_next_to_the_program(self):
+        code = ("from inventory.config import BASE_DIR, OUTPUT; "
+                "print(ascii([BASE_DIR, OUTPUT]))")
+        with tempfile.TemporaryDirectory() as d:
+            env = dict(os.environ, GAME_INVENTORY_DATA=d)
+            proc = subprocess.run([sys.executable, "-c", code], cwd=ROOT,
+                                  env=env, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        base, output = ast.literal_eval(proc.stdout)
+        self.assertEqual(os.path.dirname(output), base)
+        self.assertTrue(output.endswith(".xlsx"))
 
     def test_language_from_environment(self):
         with tempfile.TemporaryDirectory() as d:

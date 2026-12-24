@@ -585,6 +585,21 @@ class BranchTests(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertIn("Completing data from the network", console)
 
+    def test_downloaded_hours_reach_the_same_workbook(self):
+        def fill(games, hours, wl_meta):
+            hours["new game"] = 12.5
+
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "out.xlsx")
+            rc, console, _, _ = self._run(
+                d, hours={}, games=[fake_game("New Game", 5.0)],
+                args=["--keep", "--output", out],
+                extra=[mock.patch("inventory.cli.autocomplete", side_effect=fill)])
+            sheet = openpyxl.load_workbook(out)["Games"]
+            self.assertEqual(sheet["C5"].value, 12.5)
+        self.assertEqual(rc, 0)
+        self.assertNotIn("NO HOURS", console)
+
     def test_open_option_without_error(self):
         with tempfile.TemporaryDirectory() as d:
             out = os.path.join(d, "out.xlsx")
